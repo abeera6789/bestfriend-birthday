@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background-image:url("background.jpg");
+background-size:cover;
+background-position:center;
+}
+
+card{
+width:720px;
+background:white;
+border-radius:35px;
+padding:110px 50px 50px;
+text-align:center;
+position:relative;
+box-shadow:0 10px 40px rgba(0,0,0,.08);
+}
+
+.wrapper{
+    position: relative;
+    width: 700;
+}
+.container{
+background:rgba(255,255,255,0.95);
+padding:40px;
+border-radius:25px;
+text-align:center;
+width:600px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+position: relative;
+overflow: visible;
+}
+
+/*.lock{
+font-size:60px;
+margin-bottom:15px;
+}
+*/
+.lock-circle{
+position:absolute;
+top:-80px;
+left:50%;
+transform:translateX(-50%);
+width:120px;
+height:120px;
+background:rgb(242, 245, 248);
+border-radius:50%;
+border:4px solid #dadde3;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index: 100;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.lock-circle img{
+width:70px;
+}
+
+h1{
+font-family:'Lobster',cursive;
+font-size:68px;
+line-height:1.15;
+color:#4d79c8;
+margin-bottom:30px;
+}
+
+.desc{
+font-size:24px;
+color:#7b8799;
+line-height:1.6;
+margin-bottom:35px;
+}
+
+p{
+color:#666;
+margin-bottom:20px;
+line-height:1.5;
+}
+
+input{
+width:100%;
+padding:12px;
+border:2px solid #cfe8ff;
+border-radius:12px;
+outline:none;
+margin-bottom:15px;
+}
+
+/*.icon{
+font-size:28px;
+color:#a8b1c3;
+}
+*/
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:#4a90e2;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+#error{
+margin-top:10px;
+color:red;
+}
+</style>
+
+</head>
+
+<body>
+    <div class="wrapper"></div>
+    <div class="container">
+<div class="card">
+<div class="lock-circle">
+<img src="lock.jpg" alt="">
+</div>
+
+<h1>Birthday Surprise💙</h1>
+
+<p>
+Enter the secret code to unlock your special birthday surprise 
+</p>
+
+<input type="password" id="password"
+placeholder="Enter Password">
+
+<button onclick="checkPassword()">
+Unlock Surprise ✨
+</button>
+
+<p id="error"></p>
+
+</div>
+
+<script>
+
+function checkPassword(){
+
+let pass =
+document.getElementById("password").value;
+
+if(pass==="AZEB"){
+
+window.location.href="welcome.html";
+
+}
+
+else{
+
+document.getElementById("error").innerHTML=
+"❌ Wrong Password";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
